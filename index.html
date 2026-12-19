@@ -1,189 +1,573 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fresh Finishes Detailing</title>
-    <meta name="description" content="Premium mobile and studio car detailing services.">
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Home">
-        <span class="brand-mark" id="brandMark">
-          <img id="logoImg" data-image="logoImage" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:inherit;">
-          <span id="brandInitials" data-bind="businessInitials">RA</span>
-        </span>
-        <span>
-          <strong data-bind="businessName">Fresh Finishes Detailing</strong>
-          <small data-bind="businessTagline">Deep gloss. Clean finish. Every time.</small>
-        </span>
-      </a>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Finishes Detailing — Mobile Car Detailing in Metro Detroit</title>
+<meta name="description" content="Mobile car detailing in Metro Detroit. Paint-safe washes, interior resets, paint correction and ceramic coatings — done at your home or work. Clear pricing and online booking.">
+<meta property="og:title" content="Fresh Finishes Detailing">
+<meta property="og:description" content="Mobile detailing in Metro Detroit. See prices and book online.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e10600'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='19' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root{
+  --bg:#050506; --bg2:#09090a; --card:#111113; --card-hi:#17171a; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --gray:#8a8a92; --gray-lt:#c6c6cc; --white:#f5f5f7;
+  --red:#e10600; --red-hi:#ff1f14; --red-soft:rgba(225,6,0,.12);
+  --r:18px; --ease:cubic-bezier(.4,.1,.2,1);
+  --coat:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 45%),var(--card);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.06;font-weight:600}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1140px,90vw);margin:0 auto}
+section{padding:120px 0;position:relative}
+.eyebrow{color:var(--red);font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:12px}
+.sec-sub{color:var(--gray);max-width:540px}
+.sec-head{margin-bottom:48px}
+.center{text-align:center}.center .sec-sub{margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.25s var(--ease);font-size:.92rem;line-height:1}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(225,6,0,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-red:hover{background:var(--red-hi);transform:translateY(-1px)}
+.btn-red:disabled{background:#2a2a2e;color:#6a6a70;box-shadow:none;cursor:not-allowed;transform:none}
+.btn-ghost{border-color:var(--line2);color:var(--white);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.coat{background:var(--coat);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+body.loading .hero-in,body.loading main,body.loading section,body.loading .trust{opacity:0}
+body .hero-in{transition:opacity .4s}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about" data-bind="navAbout">About</a>
-        <a href="#services" data-bind="navServices">Services</a>
-        <a href="#gallery" data-bind="navGallery">Gallery</a>
-        <a href="#reviews" data-bind="navReviews">Reviews</a>
-        <a href="#contact" data-bind="navContact">Contact</a>
-      </nav>
-    </header>
+/* =========================================================
+   NAV
+   ========================================================= */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(5,5,6,.78);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Oswald;font-size:1.15rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--red);display:grid;place-items:center;font-size:1rem;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:34px;font-size:.88rem;color:var(--gray)}
+.nav-links a{transition:color .2s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);border-radius:2px}
+.nav-cta{padding:11px 22px}
+.burger{display:none;background:none;border:0;color:#fff;width:40px;height:40px;cursor:pointer;position:relative}
+.burger i,.burger i::before,.burger i::after{position:absolute;left:10px;width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s;content:""}
+.burger i{top:19px}.burger i::before{left:0;top:-6px}.burger i::after{left:0;top:6px}
+.burger.open i{background:transparent}.burger.open i::before{top:0;transform:rotate(45deg)}.burger.open i::after{top:0;transform:rotate(-45deg)}
 
-    <main id="top">
-      <section class="hero section-pad">
-        <div class="hero-copy">
-          <p class="eyebrow" data-bind="heroKicker">Black and red premium detailing</p>
-          <h1 data-bind="heroTitle">Make your car look freshly delivered again.</h1>
-          <p class="hero-text" data-bind="heroText">
-            Paint-safe washes, interior resets, ceramic protection, and finishing work for drivers who care about the details.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact" data-bind="primaryCta">Book a detail</a>
-            <a class="button button-ghost" href="#services" data-bind="secondaryCta">View packages</a>
-          </div>
-          <div class="stats" id="stats"></div>
-        </div>
+/* =========================================================
+   HERO — glossy black paint
+   ========================================================= */
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 160px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(90% 55% at 50% -8%,rgba(255,255,255,.11),transparent 62%),
+    radial-gradient(60% 40% at 85% 30%,rgba(255,255,255,.035),transparent 70%),
+    linear-gradient(180deg,#0e0e10 0%,#060607 55%,#030304 100%)}
+/* long diagonal reflection, like a light bar across a hood */
+.hood-clip::before{content:"";position:absolute;inset:-20% -40%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.035) 46%,rgba(255,255,255,.085) 49%,rgba(255,255,255,.03) 52%,transparent 58%);
+  animation:sheen 14s ease-in-out infinite}
+@keyframes sheen{0%,100%{transform:translateX(-8%)}50%{transform:translateX(8%)}}
+/* curved "body line" surface at the bottom */
+.hood-clip{position:absolute;inset:0;overflow:hidden;contain:paint;z-index:-1;pointer-events:none}
+.hood{position:absolute;left:50%;bottom:-62vw;width:170vw;height:80vw;transform:translateX(-50%);border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 18% at 50% 0%,rgba(255,255,255,.10),transparent 100%),linear-gradient(180deg,#0b0b0d,#020203 30%);
+  box-shadow:0 -1px 0 rgba(255,255,255,.22),0 -30px 80px -20px rgba(225,6,0,.35)}
+.hood::before{content:"";position:absolute;left:20%;right:20%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,80,60,.9),transparent);filter:blur(.3px)}
+.hero-in{text-align:center;position:relative}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gray-lt);letter-spacing:.2em;padding:8px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);margin-bottom:28px}
+.hero .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem);letter-spacing:.005em;
+  background:linear-gradient(180deg,#ffffff 0%,#f0f0f3 45%,#9c9ca4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;display:block;background:linear-gradient(180deg,#ff3a2e,#c00400);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--gray-lt);font-size:1.1rem;margin:24px auto 36px;max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.scroll-cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;z-index:2}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
-        <div class="hero-media">
-          <img data-image="heroImage" src="assets/Website photo 1 jpeg.jpg" alt="Detailed black sports car under red lights">
-        </div>
-      </section>
+/* trust strip */
+.trust{border-block:1px solid var(--line);background:var(--bg2)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:26px 20px;display:flex;align-items:center;gap:14px;justify-content:center;font-size:.88rem;color:var(--gray)}
+.trust-item+.trust-item{border-left:1px solid var(--line)}
+.trust-item b{display:block;color:var(--white);font-weight:600;font-size:.95rem}
+.trust-item .ic{width:38px;height:38px;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none}
+.trust-item svg{width:18px;height:18px}
 
-      <section class="strip" aria-label="Service highlights" id="highlights"></section>
+/* =========================================================
+   PRICING
+   ========================================================= */
+.pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.size-toggle{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
+.size-toggle button{position:relative;z-index:1;background:none;border:0;color:var(--gray);padding:10px 22px;border-radius:999px;cursor:pointer;font-weight:500;font-size:.88rem;transition:color .25s}
+.size-toggle button.on{color:#fff}
+.size-pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--red);transition:.4s var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pkg{padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s;position:relative}
+.pkg:hover{transform:translateY(-4px);border-color:var(--line2)}
+.pkg.pop{border-color:rgba(225,6,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 60px -30px rgba(225,6,0,.6)}
+.pkg .tag{position:absolute;top:-11px;left:26px;background:var(--red);color:#fff;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.pkg h3{font-size:1.3rem}
+.pkg .desc{color:var(--gray);font-size:.86rem;margin:4px 0 24px;min-height:42px}
+.price{font-family:Oswald;font-size:2.9rem;line-height:1;font-weight:500;letter-spacing:-.01em}
+.price sup{font-size:1.1rem;vertical-align:top;margin-right:2px;color:var(--gray);position:relative;top:6px}
+.time{font-size:.78rem;color:var(--gray);margin:10px 0 24px;display:flex;align-items:center;gap:6px}
+.pkg ul{list-style:none;display:grid;gap:10px;font-size:.87rem;color:var(--gray-lt);margin-bottom:28px;flex:1;border-top:1px solid var(--line);padding-top:22px}
+.pkg li{display:flex;gap:10px;align-items:flex-start}
+.pkg li::before{content:"";flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--red-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' stroke='%23e10600' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.flip{display:inline-block;animation:flip .45s var(--ease)}
+@keyframes flip{from{opacity:0;transform:translateY(-10px)}}
+.addons-wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}
+.panel{padding:30px}
+.panel h3{font-size:1.1rem;margin-bottom:18px}
+.addons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addon{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border-radius:12px;cursor:pointer;transition:.2s;font-size:.88rem;user-select:none;background:rgba(0,0,0,.35);border:1px solid transparent}
+.addon:hover{border-color:var(--line2)}
+.addon.on{background:var(--red-soft);border-color:rgba(225,6,0,.5)}
+.addon b{color:var(--gray);font-weight:500;white-space:nowrap}
+.addon .chk{width:16px;height:16px;border:1.5px solid #4a4a50;border-radius:5px;flex:none;transition:.2s;display:grid;place-items:center}
+.addon.on .chk{background:var(--red);border-color:var(--red)}
+.addon.on .chk::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.addon-l{display:flex;align-items:center;gap:11px}
+.field{width:100%;padding:13px 15px;background:rgba(0,0,0,.4);border:1px solid var(--line2);color:#fff;border-radius:12px;font-family:inherit;font-size:.92rem;transition:border .2s}
+.field::placeholder{color:#66666c}
+.field:focus{outline:0;border-color:var(--red)}
+select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8a92' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:11px;padding-right:36px}
+.q-lines{display:grid;gap:7px;font-size:.86rem;color:var(--gray);min-height:40px;margin-top:16px}
+.q-lines div{display:flex;justify-content:space-between}
+.q-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.q-total b{font-family:Oswald;font-size:2.3rem;font-weight:500}
+.q-total span{color:var(--gray);font-size:.74rem;text-transform:uppercase;letter-spacing:.14em}
+.quote .btn{width:100%;margin-top:18px}
+.fine{color:#5e5e64;font-size:.76rem;margin-top:12px;text-align:center}
 
-      <section class="section-pad about-section" id="about">
-        <div class="about-photo">
-          <img data-image="aboutImage" src="assets/Website photo 1 jpeg.jpg" alt="Owner portrait or detailing work">
-        </div>
-        <div class="about-copy">
-          <p class="eyebrow" data-bind="aboutKicker">Meet the detailer</p>
-          <h2 data-bind="aboutTitle">A little about the person behind the polish.</h2>
-          <p data-bind="aboutText">
-            I started this business because clean cars are personal. Every vehicle gets careful prep, honest communication, and the kind of finish I would want on my own ride.
-          </p>
-          <div class="about-points" id="aboutPoints"></div>
-        </div>
-      </section>
+/* =========================================================
+   GALLERY CAROUSEL
+   ========================================================= */
+#gallery{overflow:hidden;background:var(--bg2);border-block:1px solid var(--line)}
+.car-stage{position:relative;height:470px;perspective:1400px;touch-action:pan-y;overflow:hidden;overflow:clip;overflow-clip-margin:40px}
+.cslide{position:absolute;left:50%;top:10px;width:min(520px,78vw);margin-left:calc(min(520px,78vw) / -2);transition:transform .8s var(--ease),opacity .8s,filter .8s;cursor:pointer}
+.cslide .thumb{aspect-ratio:4/3;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 40px 70px -20px rgba(0,0,0,.8);border:1px solid var(--line)}
+.cslide .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%);pointer-events:none;z-index:3}
+.cslide .badge{position:absolute;left:14px;top:14px;z-index:4;background:var(--red);padding:5px 12px;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.06em;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.cslide .count{position:absolute;right:14px;top:14px;z-index:4;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:5px 12px;border-radius:999px;font-size:.72rem}
+.cslide .view{position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);z-index:4;background:rgba(255,255,255,.92);color:#000;font-size:.78rem;font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:.3s}
+.cslide.active:hover .view{opacity:1;transform:translate(-50%,0)}
+.cslide .cap{text-align:center;margin-top:20px;transition:opacity .4s}
+.cslide .cap h3{font-size:1.25rem}
+.cslide .cap small{color:var(--gray);font-size:.84rem}
+.cslide:not(.active) .cap{opacity:0}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:22px}
+.carr{width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:#fff;cursor:pointer;transition:.25s var(--ease);display:grid;place-items:center}
+.carr svg{width:18px;height:18px}
+.carr:hover{background:var(--red);border-color:var(--red)}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#2e2e33;transition:.4s var(--ease);cursor:pointer}
+.dots i.on{width:26px;background:var(--red)}
+.car-empty{text-align:center;color:var(--gray);padding:120px 0}
 
-      <section class="section-pad split" id="services">
-        <div>
-          <p class="eyebrow" data-bind="servicesKicker">Packages</p>
-          <h2 data-bind="servicesTitle">Choose the finish your vehicle deserves.</h2>
-        </div>
-        <p class="section-intro" data-bind="servicesIntro">
-          Edit these packages, prices, descriptions, and labels from the admin panel whenever your offers change.
-        </p>
-      </section>
+/* photo placeholder (replaced by real uploads) */
+.ph{position:relative;background:linear-gradient(150deg,#1a1a1d,#0b0b0d);display:grid;place-items:center;overflow:hidden;height:100%;width:100%}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,var(--ph-glow,rgba(225,6,0,.22)),transparent 58%)}
+.ph svg{width:66%;position:relative;z-index:1}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 
-      <section class="service-grid" id="serviceGrid"></section>
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,3,4,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;flex-direction:column}
+.lb.open{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid var(--line)}
+.lb-top h3{font-size:1.35rem}
+.lb-top small{color:var(--gray);display:flex;align-items:center;gap:8px;font-size:.84rem;margin-top:4px}
+.pkg-chip{background:var(--red);color:#fff;padding:2px 10px;border-radius:999px;font-size:.7rem;font-weight:600}
+.x{background:var(--card);border:1px solid var(--line);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.x:hover{background:var(--red);border-color:var(--red)}
+.lb-body{flex:1;display:grid;grid-template-columns:1fr 290px;min-height:0}
+.lb-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;min-height:0}
+.lb-main{width:100%;max-width:1060px;padding:0 64px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pane{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;animation:fade .4s}
+.pane .ph{position:absolute;inset:0}
+.ba-lbl{position:absolute;bottom:14px;left:14px;z-index:4;background:rgba(0,0,0,.7);padding:5px 11px;border-radius:7px;font-size:.68rem;font-weight:600;letter-spacing:.14em}
+.ba-lbl.a{background:var(--red)}
+.spot-name{display:flex;justify-content:center;gap:14px;align-items:baseline;margin-top:18px;font-family:Oswald;text-transform:uppercase;font-size:1.15rem}
+.spot-name span{font-family:Inter;font-size:.8rem;color:var(--gray)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:var(--card);border:1px solid var(--line2);color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;z-index:5;display:grid;place-items:center}
+.arrow svg{width:16px;height:16px}
+.arrow:hover{background:var(--red);border-color:var(--red)}
+.arrow.l{left:20px}.arrow.r{right:20px}
+.lb-side{padding:24px;overflow-y:auto;border-left:1px solid var(--line)}
+.lb-side h4{font-size:.68rem;color:var(--gray);text-transform:uppercase;letter-spacing:.16em;margin-bottom:10px;font-weight:600}
+.lb-side p{color:var(--gray-lt);font-size:.88rem;margin-bottom:26px}
+.spots{display:grid;gap:4px}
+.spot{display:flex;gap:12px;align-items:center;width:100%;background:none;border:1px solid transparent;color:var(--gray-lt);padding:7px;border-radius:12px;cursor:pointer;text-align:left;font-size:.86rem;transition:.15s}
+.spot:hover{background:var(--card)}
+.spot.on{background:var(--card);border-color:var(--line2);color:#fff}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:84px;height:44px;border-radius:7px;overflow:hidden;flex:none}
+.mini .ph svg{width:90%}
 
-      <section class="section-pad process-band" id="process">
-        <div>
-          <p class="eyebrow" data-bind="processKicker">How it works</p>
-          <h2 data-bind="processTitle">A straightforward detail from first message to final wipe-down.</h2>
-        </div>
-        <div class="process-list" id="processList"></div>
-      </section>
+/* =========================================================
+   REVIEWS / ABOUT / FAQ
+   ========================================================= */
+.rev-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.rating{display:flex;align-items:center;gap:16px}
+.rating b{font-family:Oswald;font-size:3rem;font-weight:500;line-height:1}
+.rating .stars{font-size:1rem}
+.rating small{display:block;color:var(--gray);font-size:.8rem}
+.rev-track{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{padding:30px;display:flex;flex-direction:column}
+.stars{color:var(--red);letter-spacing:2px;font-size:.9rem}
+.rev p{color:var(--gray-lt);font-size:.95rem;margin:14px 0 22px;flex:1}
+.rev .who{display:flex;align-items:center;gap:12px}
+.rev .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a2a2e,#151517);display:grid;place-items:center;font-weight:600;font-size:.85rem;border:1px solid var(--line2)}
+.rev b{font-weight:600;font-size:.9rem;display:block}
+.rev small{color:var(--gray);font-size:.8rem}
 
-      <section class="section-pad split" id="gallery">
-        <div>
-          <p class="eyebrow" data-bind="galleryKicker">Gallery</p>
-          <h2 data-bind="galleryTitle">Recent shine folders.</h2>
-        </div>
-        <p class="section-intro" data-bind="galleryIntro">
-          Click a vehicle folder to see the photos from that specific car.
-        </p>
-      </section>
+#about{background:var(--bg2);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+.about-img{aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
+.about-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%);pointer-events:none}
+.about p{color:var(--gray-lt);margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.fact{padding:18px}
+.fact b{font-family:Oswald;font-size:1.7rem;font-weight:500;display:block;line-height:1.1}
+.fact b span{color:var(--red)}
+.fact small{color:var(--gray);font-size:.78rem}
 
-      <section class="gallery-grid" id="galleryGrid"></section>
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.faq details{padding:0 24px;transition:border-color .2s}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--red);transition:transform .3s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--gray);padding:0 0 22px;font-size:.93rem;margin-top:-6px}
 
-      <section class="section-pad reviews" id="reviews">
-        <div>
-          <p class="eyebrow" data-bind="reviewsKicker">Reviews</p>
-          <h2 data-bind="reviewsTitle">Customers notice the difference.</h2>
-        </div>
-        <div class="review-grid" id="reviewGrid"></div>
-      </section>
+/* =========================================================
+   BOOKING
+   ========================================================= */
+#book{background:radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.05),transparent 70%),var(--bg)}
+.booker{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cal-head h3{font-size:1.1rem;margin:0}
+.cal-head button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.cal-head button svg{width:14px;height:14px}
+.cal-head button:hover:not(:disabled){background:var(--red);border-color:var(--red)}
+.cal-head button:disabled{opacity:.2;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{text-align:center;font-size:.68rem;color:var(--gray);text-transform:uppercase;letter-spacing:.12em;padding-bottom:8px}
+.day{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:.9rem;border:1px solid transparent;background:transparent;color:#3c3c42;position:relative;cursor:default;font-variant-numeric:tabular-nums}
+.day.open{background:rgba(255,255,255,.04);border-color:var(--line);color:#fff;cursor:pointer;transition:.15s}
+.day.open::after{content:"";position:absolute;bottom:7px;width:4px;height:4px;border-radius:50%;background:var(--red)}
+.day.open:hover{border-color:rgba(255,255,255,.25)}
+.day.sel{background:var(--red)!important;border-color:var(--red)!important;color:#fff;box-shadow:0 8px 20px -8px rgba(225,6,0,.8)}
+.day.sel::after{background:#fff}
+.day.today{color:#9a9aa0}
+.cal-legend{display:flex;gap:20px;margin-top:18px;font-size:.76rem;color:var(--gray)}
+.cal-legend span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--red)}
+.cal-legend span.c::before{background:#2e2e33}
+.bk-step{display:none}.bk-step.show{display:block;animation:fade .35s}
+.bk-empty{color:var(--gray);text-align:center;padding:90px 20px;font-size:.92rem}
+.bk-empty .ic{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--gray)}
+.bk-empty .ic svg{width:22px;height:22px}
+.bk-date{font-family:Oswald;text-transform:uppercase;font-size:1.2rem}
+.bk-hint{color:var(--gray);font-size:.8rem;margin:4px 0 14px;text-transform:uppercase;letter-spacing:.12em}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.no-times{grid-column:1/-1;color:var(--gray);font-size:.88rem;padding:14px;border:1px dashed var(--line2);border-radius:12px;text-align:center}
+.day.closed{cursor:pointer}
+.day.closed.sel{background:#2a2a2e!important;border-color:#3a3a40!important;box-shadow:none}
+.day.closed.sel::after{display:none}
+.tslot{padding:12px 6px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:#fff;cursor:pointer;font-size:.86rem;transition:.15s;font-variant-numeric:tabular-nums}
+.tslot:hover{border-color:rgba(255,255,255,.3)}
+.tslot.sel{background:var(--red);border-color:var(--red)}
+.bk-form{display:grid;gap:10px}
+.bk-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-summary{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.85rem;color:var(--gray-lt);display:flex;justify-content:space-between;gap:10px}
+.bk-summary b{color:#fff;font-weight:600}
+.small-link{background:none;border:0;color:var(--gray);font-size:.82rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.txt-us{max-width:420px;margin:0 auto 24px}
+.txt-us[hidden]{display:none}
+.txt-us .btn{width:100%;padding:17px 28px;font-size:1rem}
+.txt-prev{margin:16px 0 12px;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;text-align:left;font-size:.86rem;line-height:1.5;color:var(--gray);overflow-wrap:anywhere}
+.txt-alt{font-size:.82rem;color:var(--gray)}
+.txt-alt b{color:var(--white);white-space:nowrap}
+.done-ic{width:68px;height:68px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:50px auto 18px}
+.done-ic svg{width:28px;height:28px}
 
-      <section class="section-pad contact" id="contact">
-        <div class="contact-copy">
-          <p class="eyebrow" data-bind="contactKicker">Book now</p>
-          <h2 data-bind="contactTitle">Ready for a sharper finish?</h2>
-          <p data-bind="contactText">
-            Send your vehicle, preferred package, and a few photos. We will reply with timing and a quote.
-          </p>
-          <div class="contact-methods">
-            <a data-link="phone" href="tel:+15550123456" data-bind="phoneLabel">(555) 012-3456</a>
-            <a data-link="email" href="mailto:book@redline-detailing.com" data-bind="emailLabel">book@redline-detailing.com</a>
-            <a data-link="instagram" href="https://instagram.com/freshfinishes.co" target="_blank" rel="noopener noreferrer" data-bind="instagramLabel">@freshfinishes.co</a>
-            <span data-bind="addressLabel">Detroit metro area</span>
-            <span data-bind="hoursLabel">Mon-Sat, 8 AM-6 PM</span>
-          </div>
-        </div>
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--gray);font-size:.88rem;background:var(--bg2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot-grid h4{color:var(--white);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.foot-grid a{display:block;margin-bottom:9px;transition:color .2s}
+.foot-grid a:hover{color:#fff}
+.foot-grid p{margin-top:14px;max-width:280px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:.78rem;flex-wrap:wrap;gap:12px}
 
-        <form class="quote-form" id="quoteForm">
-          <label>
-            <span data-bind="formNameLabel">Name</span>
-            <input name="name" autocomplete="name" required>
-          </label>
-          <label>
-            <span data-bind="formVehicleLabel">Vehicle</span>
-            <input name="vehicle" placeholder="Year, make, model" required>
-          </label>
-          <label>
-            <span data-bind="formServiceLabel">Service wanted</span>
-            <select name="service" id="serviceSelect"></select>
-          </label>
-          <label>
-            <span data-bind="formMessageLabel">Message</span>
-            <textarea name="message" rows="4" placeholder="Tell us what needs attention"></textarea>
-          </label>
-          <button class="button button-primary" type="submit" data-bind="formSubmitLabel">Create email request</button>
-          <p class="form-note" id="formNote"></p>
-        </form>
-      </section>
-    </main>
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media(max-width:1000px){
+  .about-grid,.addons-wrap,.booker{grid-template-columns:1fr}
+  .about-grid{gap:40px}
+  .about-img{max-width:440px;aspect-ratio:1}
+  .pkgs,.rev-track{grid-template-columns:1fr 1fr}
+  .trust-in{grid-template-columns:1fr 1fr}
+  .trust-item:nth-child(3){border-left:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .lb-body{grid-template-columns:1fr}.lb-side{max-height:30vh;border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:700px){
+  section{padding:84px 0}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:rgba(5,5,6,.97);backdrop-filter:blur(16px);padding:24px 5vw 28px;gap:20px;font-size:1rem;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a.active::after{display:none}
+  .burger{display:block}.nav-cta{display:none}
+  .hero{padding:120px 0 140px}
+  .hero .lead{font-size:1rem}
+  .pkgs,.rev-track,.addons{grid-template-columns:1fr}
+  .trust-item{justify-content:flex-start;padding:18px 14px;font-size:.8rem}
+  .car-stage{height:340px}
+  .lb-main{padding:0}
+  .arrow{top:auto;bottom:-6px;transform:none}
+  .size-toggle button{padding:9px 14px}
+  .bk-form .two{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .fact{padding:14px}
+  .fact b{font-size:1.35rem}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="loading">
 
-    <footer class="site-footer">
-      <span data-bind="footerText">Built for serious shine and everyday drivers.</span>
-      <button class="text-button" type="button" data-admin-open>Owner admin</button>
-    </footer>
-
-    <div class="admin-shell" id="adminShell" aria-hidden="true">
-      <div class="admin-backdrop" data-admin-close></div>
-      <aside class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-        <div class="admin-top">
-          <div>
-            <p class="eyebrow">Owner controls</p>
-            <h2 id="adminTitle">Admin access</h2>
-          </div>
-          <button class="icon-button" type="button" data-admin-close aria-label="Close admin">X</button>
-        </div>
-
-        <section class="login-view" id="loginView">
-          <p>Enter the owner password to customize the whole site.</p>
-          <label>
-            <span>Password</span>
-            <input id="passwordInput" type="password" autocomplete="current-password">
-          </label>
-          <button class="button button-primary" type="button" id="loginButton">Unlock editor</button>
-          <p class="admin-message" id="loginMessage"></p>
-        </section>
-
-        <section class="editor-view" id="editorView" hidden>
-          <div class="admin-actions">
-            <button class="button button-primary" type="button" id="saveButton">Save changes</button>
-            <button class="button button-ghost" type="button" id="previewButton">Apply preview</button>
-            <button class="button danger" type="button" id="resetButton">Reset site</button>
-          </div>
-          <p class="admin-message" id="adminStatus" aria-live="polite"></p>
-          <nav class="admin-tabs" id="adminTabs" aria-label="Admin sections"></nav>
-          <div id="adminFields"></div>
-        </section>
-      </aside>
+<nav id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Fresh Finishes home"><div class="logo-mark">F</div><div>Fresh <span>Finishes</span></div></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#pricing">Pricing</a><a href="#gallery">Our Work</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
+    <a href="#book" class="btn btn-red nav-cta">Book now</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i></button>
+  </div>
+</nav>
 
-    <script src="script.js"></script>
-  </body>
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hood-clip" aria-hidden="true"><div class="hood"></div></div>
+  <div class="wrap hero-in">
+    <div class="reveal">
+      <div class="eyebrow" data-k="heroEyebrow">Mobile detailing · Metro Detroit</div>
+      <h1><span data-k="heroH1a">Make your car look</span><em data-k="heroH1b">freshly delivered.</em></h1>
+      <p class="lead" data-k="heroLead">Paint-safe washes, interior resets, and ceramic protection — done right in your driveway.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-red">Book a detail</a>
+        <a href="#pricing" class="btn btn-ghost">View pricing</a>
+      </div>
+    </div>
+  </div>
+  <a href="#trust" class="scroll-cue" aria-label="Scroll down"></a>
+</header>
+
+<div class="trust" id="trust">
+  <div class="wrap trust-in">
+    <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></div><div><b data-k="t1">5.0 Rating</b><span data-k="t1s">From local drivers</span></div></div>
+    <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b data-k="t2">Fully insured</b><span data-k="t2s">Your car is covered</span></div></div>
+    <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b data-k="t3">We come to you</b><span data-k="t3s">Home, work, anywhere</span></div></div>
+    <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div><div><b data-k="t4">Satisfaction promise</b><span data-k="t4s">Not right? We fix it</span></div></div>
+  </div>
+</div>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="pricing-head reveal">
+      <div>
+        <div class="eyebrow">Pricing</div>
+        <h2 class="sec-title" data-k="pricingTitle">Simple, upfront prices.</h2>
+        <p class="sec-sub" data-k="pricingSub">Choose your vehicle size — every price updates instantly.</p>
+      </div>
+      <div class="size-toggle" id="sizeToggle" role="tablist" aria-label="Vehicle size"><div class="size-pill" id="sizePill"></div></div>
+    </div>
+    <div class="pkgs reveal" id="pkgs"></div>
+    <div class="addons-wrap reveal">
+      <div class="panel coat"><h3>Add-ons</h3><div class="addons" id="addons"></div></div>
+      <div class="panel coat quote">
+        <h3>Your estimate</h3>
+        <select class="field" id="qPkg" aria-label="Package"></select>
+        <div class="q-lines" id="qLines"></div>
+        <div class="q-total"><span>Estimated total</span><b id="qTotal">$0</b></div>
+        <a href="#book" class="btn btn-red">Pick a date</a>
+        <div class="fine" data-k="fine">Final price confirmed after a quick look at your vehicle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap center sec-head reveal">
+    <div class="eyebrow">Our work</div>
+    <h2 class="sec-title" data-k="galTitle">Recent details.</h2>
+    <p class="sec-sub" data-k="galSub">Tap any car to compare before &amp; after, side by side.</p>
+  </div>
+  <div class="car-stage" id="stage"></div>
+  <div class="car-nav">
+    <button class="carr" id="cPrev" aria-label="Previous job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="carr" id="cNext" aria-label="Next job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="rev-top reveal">
+      <div>
+        <div class="eyebrow">Reviews</div>
+        <h2 class="sec-title" data-k="revTitle">Customers notice the difference.</h2>
+      </div>
+      <div class="rating"><b id="avgRating">5.0</b><div><div class="stars" id="avgStars">★★★★★</div><small id="revCount"></small></div></div>
+    </div>
+    <div class="rev-track reveal" id="revs"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal" id="aboutImg"></div>
+    <div class="reveal">
+      <div class="eyebrow">Meet the detailer</div>
+      <h2 class="sec-title" data-k="aboutTitle">Clean cars are personal.</h2>
+      <p data-k="aboutP1">I started Fresh Finishes because clean cars are personal. Every vehicle gets careful prep, honest communication, and the kind of finish I'd want on my own ride.</p>
+      <p data-k="aboutP2">I bring everything — water, power, and pro-grade products — so all you have to do is hand over the keys.</p>
+      <div class="facts">
+        <div class="fact coat"><b data-k="f1">350<span>+</span></b><small data-k="f1s">Cars detailed</small></div>
+        <div class="fact coat"><b data-k="f2">100<span>%</span></b><small data-k="f2s">Mobile service</small></div>
+        <div class="fact coat"><b data-k="f3">5<span>★</span></b><small data-k="f3s">Average rating</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center sec-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="sec-title" data-k="faqTitle">Good questions.</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="coat"><summary data-k="q1">Do I need to provide water or power?</summary><p data-k="a1">Nope. We bring our own water and power, so we can work anywhere with enough space to open the doors.</p></details>
+      <details class="coat"><summary data-k="q2">How long does a detail take?</summary><p data-k="a2">Most details take 1–4 hours depending on the package and the vehicle's condition. Ceramic coatings take 1–2 days.</p></details>
+      <details class="coat"><summary data-k="q3">What if it rains?</summary><p data-k="a3">Interior work can usually go ahead. For exterior services we'll text you to reschedule at no charge.</p></details>
+      <details class="coat"><summary data-k="q4">How do I pay?</summary><p data-k="a4">Payment is due when the job is done. We accept cash, card, Venmo, Cash App, and Zelle.</p></details>
+      <details class="coat"><summary data-k="q5">What area do you serve?</summary><p data-k="a5">All of Metro Detroit — including Troy, Royal Oak, Warren, Novi, Dearborn, Ferndale and surrounding cities.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book">
+  <div class="wrap">
+    <div class="center sec-head reveal">
+      <div class="eyebrow">Book now</div>
+      <h2 class="sec-title" data-k="bookTitle">Pick a day that works.</h2>
+      <p class="sec-sub" data-k="bookSub">Choose an open date and time, then send us a quick text to confirm.</p>
+    </div>
+    <div class="booker reveal">
+      <div class="panel coat">
+        <div class="cal-head">
+          <button id="mPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <h3 id="mLabel"></h3>
+          <button id="mNext" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="cal-legend"><span>Available</span><span class="c">Unavailable</span></div>
+      </div>
+      <div class="panel coat">
+        <div class="bk-step show" id="bk0"><div class="bk-empty"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>Select an available day to see open times.</div></div>
+        <div class="bk-step" id="bk1">
+          <div class="bk-date" id="bkDate"></div>
+          <div class="bk-hint" id="bkHint">Choose a start time</div>
+          <div class="times" id="times"></div>
+          <form class="bk-form" id="bkForm" autocomplete="on">
+            <div class="two"><input class="field" name="name" placeholder="Full name" autocomplete="name" maxlength="80" required><input class="field" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" minlength="7" maxlength="25" pattern="[0-9\(\)\+\.\- ]{7,25}" title="Enter a valid phone number" required></div>
+            <input class="field" name="vehicle" placeholder="Vehicle (year, make, model)" maxlength="100" required>
+            <div class="two"><select class="field" name="pkg" id="fPkg" aria-label="Package"></select><select class="field" name="size" id="fSize" aria-label="Vehicle size"></select></div>
+            <input class="field" name="area" placeholder="Address or neighborhood" autocomplete="street-address" maxlength="200">
+            <div class="bk-summary"><span id="bkSum">Pick a time above</span><b id="bkEst"></b></div>
+            <button class="btn btn-red" id="bkGo" disabled>Request this time</button>
+          </form>
+        </div>
+        <div class="bk-step center" id="bk2">
+          <div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3 style="font-size:1.5rem" id="bkDoneTitle">Your time is saved</h3>
+          <p class="sec-sub" style="margin:10px auto 20px" id="bkDoneMsg"></p>
+          <div class="txt-us" id="txtUs" hidden>
+            <a class="btn btn-red" id="txtBtn" href="#">Text us to confirm</a>
+            <p class="txt-prev" id="txtPrev"></p>
+            <p class="txt-alt">Or text this yourself to <b id="txtNum"></b> · <button type="button" class="small-link" id="txtCopy">Copy message</button></p>
+          </div>
+          <button class="small-link" id="bkAgain">Book another vehicle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><div class="logo-mark">F</div>Fresh <span>Finishes</span></div>
+        <p data-k="footAbout">Premium mobile detailing across Metro Detroit. Deep gloss. Clean finish. Every time.</p>
+      </div>
+      <div><h4>Explore</h4><a href="#pricing">Pricing</a><a href="#gallery">Our work</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
+      <div><h4>Contact</h4><a href="#" id="footPhone" data-k="phone">(555) 012-3456</a><a href="https://instagram.com/freshfinishes.co" target="_blank" rel="noopener" data-k="insta">@freshfinishes.co</a><a href="#book">Book online</a></div>
+      <div><h4>Hours</h4><span data-k="hours">Mon–Sat · 8 AM – 6 PM<br>Sunday · Closed</span></div>
+    </div>
+    <div class="foot-bottom"><span data-k="copy">© 2026 Fresh Finishes Detailing. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-top"><div><h3 id="lbTitle"></h3><small id="lbMeta"></small></div><button class="x" id="lbClose" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="lb-body">
+    <div class="lb-stage">
+      <button class="arrow l" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="lb-main" id="lbMain"></div>
+      <button class="arrow r" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="lb-side"><h4>About this job</h4><p id="lbNotes"></p><h4>Compare</h4><div class="spots" id="lbStrip"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>setTimeout(()=>document.body.classList.remove('loading'),4000)</script>
+<script type="module" src="app.js"></script>
+</body>
 </html>
